@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-visible-reactions"
+version = "0.1.0"
+description = "Identifiable reaction buttons for Telegram channel posts, with linked discussion comments preserved."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Aryan Jain" }]
+dependencies = [
+  "aiogram==3.31.0",
+  "SQLAlchemy>=2.0,<2.1",
+  "aiosqlite>=0.20,<1",
+  "asyncpg>=0.30,<1",
+  "pydantic-settings>=2.10,<3",
+  "alembic>=1.16,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+visible-reactions = "visible_reactions.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/visible_reactions"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "ASYNC"]
+ignore = ["ASYNC240"]
